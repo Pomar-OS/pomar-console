@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Console
+Name[en]=Console
+GenericName=Mensagens do Sistema
+Comment=Ver as mensagens do sistema ao vivo, os relatórios de falhas e os logs
+Exec=macbook-console
+Icon=utilities-log-viewer
+Terminal=false
+Categories=System;Monitor;Qt;
+Keywords=log;logs;journal;journalctl;mensagens;erros;falhas;crash;diagnóstico;syslog;
+StartupWMClass=macbook-console
