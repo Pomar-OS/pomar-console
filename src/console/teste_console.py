@@ -293,6 +293,9 @@ def main():
         mapa = {a.text(): a.shortcut().toString() for a in j.actions()}
         assert mapa['Limpar'] == 'Ctrl+K' and mapa['Buscar'] == 'Ctrl+F' and mapa['Salvar…'] == 'Ctrl+S'
         assert mapa['Copiar'] == 'Ctrl+C' and mapa['Mostrar Detalhes'] == 'Ctrl+I'
+        # o keyd entrega ⌘C como Ctrl+Insert (para valer também no terminal): Copiar atende os dois
+        todos = {a.text(): [k.toString() for k in a.shortcuts()] for a in j.actions()}
+        assert todos['Copiar'] == ['Ctrl+C', 'Ctrl+Ins'], todos['Copiar']
         assert j.windowTitle() == 'Console'
         j.close()
 

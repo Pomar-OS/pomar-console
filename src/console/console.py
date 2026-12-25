@@ -707,14 +707,14 @@ class CampoBusca(QWidget):
     def tirar(self, f):
         if f in self.fichas:
             self.fichas.remove(f)
-            f.setParent(None)
+            f.hide()
             f.deleteLater()
             self.mudou.emit()
 
     def limpar(self):
         for f in list(self.fichas):
             self.fichas.remove(f)
-            f.setParent(None)
+            f.hide()
             f.deleteLater()
         self.edit.clear()
         self.mudou.emit()
@@ -1086,7 +1086,7 @@ class Console(QMainWindow):
         def acao(menu, nome, atalho, f, marcavel=False):
             a = QAction(nome, self)
             if atalho:
-                a.setShortcut(QKeySequence(atalho))
+                a.setShortcuts([QKeySequence(x) for x in (atalho if isinstance(atalho, (list, tuple)) else [atalho])])
             a.setCheckable(marcavel)
             a.triggered.connect(f)
             menu.addAction(a)
@@ -1099,7 +1099,7 @@ class Console(QMainWindow):
         acao(m, 'Fechar', 'Ctrl+W', self.close)
         acao(m, f'Sair do {titulo_app()}', 'Ctrl+Q', self.close)
         m = self.menuBar().addMenu('Editar')
-        acao(m, 'Copiar', 'Ctrl+C', self.copiar)
+        acao(m, 'Copiar', ['Ctrl+C', 'Ctrl+Insert'], self.copiar)
         acao(m, 'Selecionar Tudo', 'Ctrl+A', self.selecionar_tudo)
         m.addSeparator()
         acao(m, 'Buscar', 'Ctrl+F', self.focar_busca)
